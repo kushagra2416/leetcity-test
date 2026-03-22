@@ -22,6 +22,7 @@ import CelebrationEffect from "./CelebrationEffect";
 import ComparePath from "./ComparePath";
 import WallpaperParallax from "./WallpaperParallax";
 import ThemeSkyFX from "./ThemeSkyFX";
+import HotAirBalloon from "./HotAirBalloon";
 
 // ─── Theme Definitions ───────────────────────────────────────
 
@@ -1984,6 +1985,9 @@ export default function CityCanvas({ buildings, plazas, decorations, river, brid
 
       <SkyDome key={`sky-${themeIndex}`} stops={t.sky} />
       <ThemeSkyFX key={`sky-fx-${themeIndex}`} themeIndex={themeIndex as 0 | 1 | 2 | 3} theme={t} />
+
+      {/* Floating hot air balloon advertising LeetCity */}
+      <HotAirBalloon />
 
       {introMode && <IntroFlyover onEnd={onIntroEnd ?? (() => { })} />}
 

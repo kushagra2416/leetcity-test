@@ -7,6 +7,7 @@ import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import * as THREE from "three";
 import TieredBuilding3D from "./TieredBuilding3D";
 import type { LeetCityBuilding, CityPlaza, CityDecoration, CityRiver, CityBridge } from "@/lib/leetcode";
+import HotAirBalloon from "./HotAirBalloon";
 
 // ─── Theme ───────────────────────────────────────────────────
 
@@ -257,6 +258,9 @@ export default function LeetCityCanvas({
 
       {/* Sky */}
       <SkyDome />
+
+      {/* Floating hot air balloon advertising LeetCity */}
+      <HotAirBalloon />
 
       {/* Ground */}
       <Ground />
