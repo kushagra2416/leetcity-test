@@ -31,16 +31,25 @@ export const metadata: Metadata = {
     siteName: "LeetCity",
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "LeetCity",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     creator: "@Manasnair006",
     site: "@Manasnair006",
+    images: ["/og-image.png"],
   },
   authors: [{ name: "Manas Nair", url: "https://github.com/Manasnair006" }],
   icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-icon.png",
+    icon: "/icon-192.png",
+    apple: "/icon-512.png",
   },
 };
 

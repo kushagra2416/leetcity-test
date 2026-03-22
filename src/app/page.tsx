@@ -12,6 +12,7 @@ import {
   type CityBridge,
   type LeetCodeUserRecord,
 } from "@/lib/leetcode";
+import { MeetDevsModal } from "@/components/MeetDevsModal";
 
 const LeetCityCanvas = dynamic(() => import("@/components/LeetCityCanvas"), {
   ssr: false,
@@ -144,6 +145,7 @@ export default function LeetCityPage() {
   const rawUsersRef = useRef<LeetCodeUserRecord[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const [cityLoaded, setCityLoaded] = useState(false);
+  const [showDevsModal, setShowDevsModal] = useState(false);
 
   // ── Load city data on mount ──
   useEffect(() => {
@@ -296,13 +298,13 @@ export default function LeetCityPage() {
 
           {/* Stats pills */}
           <div className="pointer-events-auto flex items-center gap-2">
-            {totalUsers > 0 && (
-              <div className="flex items-center gap-1.5 border border-border/40 bg-bg-raised/80 backdrop-blur-sm px-3 py-1.5">
-                <Code2 className="w-3 h-3 text-muted" />
-                <span className="text-[10px] text-cream font-bold">{totalUsers.toLocaleString()}</span>
-                <span className="text-[9px] text-muted">coders</span>
-              </div>
-            )}
+            <button
+              onClick={() => setShowDevsModal(true)}
+              className="flex items-center gap-1.5 border border-border/40 bg-bg-raised/80 backdrop-blur-sm px-3 py-1.5 hover:bg-bg-raised transition-colors cursor-pointer"
+            >
+              <Code2 className="w-3 h-3 text-[#4ade80]" />
+              <span className="text-[10px] text-cream font-bold">MEET DEVS</span>
+            </button>
           </div>
         </div>
       </div>
@@ -398,6 +400,11 @@ export default function LeetCityPage() {
           building={selectedBuilding}
           onClose={() => setSelectedBuilding(null)}
         />
+      )}
+
+      {/* Meet Devs Modal */}
+      {showDevsModal && (
+        <MeetDevsModal onClose={() => setShowDevsModal(false)} />
       )}
     </div>
   );
