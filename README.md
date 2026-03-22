@@ -81,5 +81,5 @@ Open [http://localhost:3001](http://localhost:3001) to see the city.
 ---
 
 <p align="center">
-  Built by <a href="https://github.com/Manasnair006">@Manasnair006</a>
+  Built by <a href="https://github.com/Manasnair006">@Manasnair006</a> & <a href="https://github.com/kushagra2416">@Kushagra2416</a>
 </p>
